@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shah Digital HR</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/sora@latest/latin-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/sora@latest/latin-600-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/sora@latest/latin-700-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-500-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@latest/latin-400-normal.css">
+<style>
+  :root { --brand-start: #7C3AED; --brand-end: #4F46E5; }
+  body { font-family: 'Inter', sans-serif; background: #F5F6FA; }
+  .font-display { font-family: 'Sora', sans-serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  .brand-gradient { background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%); }
+  .brand-gradient-text { background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .sidebar-item { transition: all 0.2s ease; }
+  .sidebar-item:hover { background: rgba(255,255,255,0.12); }
+  .sidebar-item.active { background: rgba(255,255,255,0.18); box-shadow: inset 3px 0 0 #fff; }
+  .card-shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04); }
+  .scroll-thin::-webkit-scrollbar { width: 6px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+  .modal-backdrop { background: rgba(17,24,39,0.55); backdrop-filter: blur(4px); }
+  .pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .btn-primary { background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%); color: white; }
+  .btn-primary:hover { opacity: 0.92; }
+  .login-art { background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 50%, #3730A3 100%); position: relative; overflow: hidden; }
+  .login-art::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 40%), radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 60%); }
+  .login-art::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.08) 49%, rgba(255,255,255,0.08) 51%, transparent 52%), linear-gradient(-45deg, transparent 48%, rgba(255,255,255,0.05) 49%, rgba(255,255,255,0.05) 51%, transparent 52%); background-size: 60px 60px; }
+  .stat-card-1 { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
+  .stat-card-2 { background: linear-gradient(135deg, #10B981 0%, #059669 100%); }
+  .stat-card-3 { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+  .stat-card-4 { background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%); }
+  .stat-card-5 { background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%); }
+  .pos-pill-1 { background: #DBEAFE; color: #1E40AF; }
+  .pos-pill-2 { background: #FCE7F3; color: #9D174D; }
+  .pos-pill-3 { background: #D1FAE5; color: #065F46; }
+  .pos-pill-4 { background: #FEF3C7; color: #92400E; }
+  .pos-pill-5 { background: #E0E7FF; color: #3730A3; }
+  .pos-pill-6 { background: #FEE2E2; color: #991B1B; }
+  .pos-pill-7 { background: #CCFBF1; color: #134E4A; }
+  .pos-pill-8 { background: #F3E8FF; color: #6B21A8; }
+  .fade-in { animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #EDE9FE; }
+  .avatar-sm { width: 28px; height: 28px; }
+  .avatar-lg { width: 64px; height: 64px; }
+</style>
+</head>
+<body class="text-slate-800">
+
+<div id="loginPage" class="min-h-screen flex">
+  <div class="hidden lg:flex lg:w-1/2 login-art items-center justify-center p-12">
+    <div class="relative z-10 text-white max-w-lg">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/20">
+          <i data-lucide="shield-check" class="w-7 h-7"></i>
+        </div>
+        <div>
+          <h1 class="font-display text-3xl font-bold">Shah Digital HR</h1>
+          <p class="text-white/70 text-sm">Human Resource Management</p>
+        </div>
+      </div>
+      <h2 class="font-display text-4xl font-bold leading-tight mb-4">Empowering your workforce, one click at a time.</h2>
+      <p class="text-white/80 text-lg mb-8">A modern, unified platform for managing employees, attendance, payroll, and growth — all in one beautiful dashboard.</p>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="bg-white/10 backdrop-blur rounded-xl p-4 border border-white/15">
+          <i data-lucide="users" class="w-6 h-6 mb-2"></i>
+          <div class="font-display font-semibold">Employees</div>
+          <div class="text-xs text-white/70">Full lifecycle</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-xl p-4 border border-white/15">
+          <i data-lucide="wallet" class="w-6 h-6 mb-2"></i>
+          <div class="font-display font-semibold">Payroll</div>
+          <div class="text-xs text-white/70">Automated</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-xl p-4 border border-white/15">
+          <i data-lucide="trending-up" class="w-6 h-6 mb-2"></i>
+          <div class="font-display font-semibold">Analytics</div>
+          <div class="text-xs text-white/70">Real-time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex-1 flex items-center justify-center p-6 lg:p-12 bg-white">
+    <div class="w-full max-w-md">
+      <div class="lg:hidden flex items-center gap-3 mb-8">
+        <div class="w-12 h-12 rounded-xl brand-gradient flex items-center justify-center">
+          <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h1 class="font-display text-2xl font-bold brand-gradient-text">Shah Digital HR</h1>
+          <p class="text-slate-500 text-xs">Human Resource Management</p>
+        </div>
+      </div>
+      <h2 class="font-display text-3xl font-bold mb-2">Welcome back 👋</h2>
+      <p class="text-slate-500 mb-8">Sign in to continue to your dashboard</p>
+      <form id="loginForm" class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
+          <div class="relative">
+            <i data-lucide="mail" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="email" id="loginEmail" value="admin@javagoat.hr" required class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition"/>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">Password</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="password" id="loginPassword" value="password123" required class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition"/>
+          </div>
+        </div>
+        <div id="loginError" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+        <button type="submit" class="w-full btn-primary py-3 rounded-xl font-semibold transition shadow-lg shadow-violet-500/20">Sign In</button>
+        <div class="text-center text-xs text-slate-400 pt-4">Demo: admin@javagoat.hr / password123</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="appShell" class="hidden min-h-screen flex">
+  <aside class="w-64 brand-gradient text-white flex flex-col fixed h-screen z-20">
+    <div class="p-6 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/20">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-display font-bold text-lg leading-tight">Shah Digital HR</div>
+          <div class="text-xs text-white/60">v1.0 · Admin</div>
+        </div>
+      </div>
+    </div>
+    <nav id="sidebarNav" class="flex-1 p-4 space-y-1 overflow-y-auto scroll-thin"></nav>
+    <div class="p-4 border-t border-white/10">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center font-semibold">A</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold truncate">Admin User</div>
+          <div class="text-xs text-white/60 truncate">admin@javagoat.hr</div>
+        </div>
+      </div>
+      <button id="logoutBtn" class="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 transition rounded-lg py-2 text-sm font-medium">
+        <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 ml-64">
+    <header class="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+      <div>
+        <h1 id="pageTitle" class="font-display text-2xl font-bold"></h1>
+        <p id="pageSubtitle" class="text-sm text-slate-500"></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input placeholder="Quick search..." class="pl-9 pr-4 py-2 w-64 bg-slate-100 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:bg-white transition"/>
+        </div>
+        <button class="relative w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition">
+          <i data-lucide="bell" class="w-5 h-5 text-slate-600"></i>
+          <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+        </button>
+      </div>
+    </header>
+    <div id="pageContent" class="p-8 fade-in"></div>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+const API = '';
+const DEFAULT_AVATAR = 'https://api.dicebear.com/7.x/initials/svg?backgroundColor=6D28D9&textColor=ffffff';
+
+const NAV_ITEMS = [
+  { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
+  { id: 'employees', label: 'Employees', icon: 'users' },
+  { id: 'departments', label: 'Departments', icon: 'building-2' },
+  { id: 'positions', label: 'Positions', icon: 'briefcase' },
+  { id: 'attendance', label: 'Attendance', icon: 'calendar-check' },
+  { id: 'leaves', label: 'Leaves', icon: 'calendar-off' },
+  { id: 'payroll', label: 'Payroll', icon: 'wallet' },
+];
+
+const SECTION_META = {
+  dashboard:   { title: 'Dashboard',   subtitle: 'Overview of your organization' },
+  employees:   { title: 'Employees',   subtitle: 'Manage your team members' },
+  departments: { title: 'Departments', subtitle: 'Organizational units' },
+  positions:   { title: 'Positions',   subtitle: 'Roles and job titles' },
+  attendance:  { title: 'Attendance',  subtitle: 'Daily check-ins and records' },
+  leaves:      { title: 'Leaves',      subtitle: 'Time-off requests' },
+  payroll:     { title: 'Payroll',     subtitle: 'Salary and compensation' },
+};
+
+const POS_PILL_CLASSES = ['pos-pill-1','pos-pill-2','pos-pill-3','pos-pill-4','pos-pill-5','pos-pill-6','pos-pill-7','pos-pill-8'];
+const posPillFor = (title) => {
+  if (!title) return 'pos-pill-1';
+  let hash = 0;
+  for (let i=0;i<title.length;i++) hash = (hash*31 + title.charCodeAt(i)) % POS_PILL_CLASSES.length;
+  return POS_PILL_CLASSES[hash];
+};
+
+let state = {
+  currentSection: 'dashboard',
+  token: localStorage.getItem('shah_hr_token'),
+  user: JSON.parse(localStorage.getItem('shah_hr_user') || 'null'),
+  employees: [], departments: [], positions: [],
+  attendance: [], leaves: [], payroll: [],
+  dashboardStats: null, charts: {},
+};
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  if (state.token) headers['Authorization'] = 'Bearer ' + state.token;
+  const res = await fetch(API + path, { ...opts, headers });
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch(e){ data = text; }
+  if (!res.ok) throw new Error(data?.error || 'Request failed');
+  return data;
+}
+
+function avatarUrl(pic, name='U') {
+  if (pic && pic.startsWith('data:')) return pic;
+  if (pic) return pic;
+  return DEFAULT_AVATAR + '&seed=' + encodeURIComponent(name);
+}
+
+function fmtDate(d) {
+  if (!d) return '-';
+  const dt = new Date(d);
+  return dt.toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+}
+
+function fmtMoney(n) {
+  const v = Number(n || 0);
+  return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  errEl.classList.add('hidden');
+  try {
+    const data = await api('/api/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+    state.token = data.token;
+    state.user = data.user;
+    localStorage.setItem('shah_hr_token', data.token);
+    localStorage.setItem('shah_hr_user', JSON.stringify(data.user));
+    showApp();
+  } catch(err) {
+    errEl.textContent = err.message || 'Login failed';
+    errEl.classList.remove('hidden');
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  localStorage.removeItem('shah_hr_token');
+  localStorage.removeItem('shah_hr_user');
+  state.token = null; state.user = null;
+  showLogin();
+});
+
+function showLogin() {
+  document.getElementById('loginPage').classList.remove('hidden');
+  document.getElementById('appShell').classList.add('hidden');
+  lucide.createIcons();
+}
+function showApp() {
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('appShell').classList.remove('hidden');
+  renderSidebar();
+  navigate('dashboard');
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = NAV_ITEMS.map(item => `
+    <button data-nav="${item.id}" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-white/80 ${state.currentSection===item.id?'active':''}">
+      <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+      <span>${item.label}</span>
+    </button>
+  `).join('');
+  nav.querySelectorAll('[data-nav]').forEach(btn => {
+    btn.addEventListener('click', () => navigate(btn.dataset.nav));
+  });
+  lucide.createIcons();
+}
+
+function navigate(section) {
+  state.currentSection = section;
+  const meta = SECTION_META[section];
+  document.getElementById('pageTitle').textContent = meta.title;
+  document.getElementById('pageSubtitle').textContent = meta.subtitle;
+  renderSidebar();
+  const content = document.getElementById('pageContent');
+  content.classList.remove('fade-in'); void content.offsetWidth; content.classList.add('fade-in');
+  renderSection(section);
+}
+
+async function renderSection(section) {
+  const content = document.getElementById('pageContent');
+  content.innerHTML = '<div class="flex items-center justify-center py-20"><div class="animate-spin w-8 h-8 border-4 border-violet-500 border-t-transparent rounded-full"></div></div>';
+  try {
+    if (section === 'dashboard') return renderDashboard();
+    if (section === 'employees') { state.employees = await api('/api/employees'); state.departments = await api('/api/departments'); state.positions = await api('/api/positions'); return renderEmployees(); }
+    if (section === 'departments') { state.departments = await api('/api/departments'); return renderDepartments(); }
+    if (section === 'positions') { state.positions = await api('/api/positions'); state.employees = await api('/api/employees'); state.departments = await api('/api/departments'); return renderPositions(); }
+    if (section === 'attendance') { state.attendance = await api('/api/attendance'); state.employees = await api('/api/employees'); return renderAttendance(); }
+    if (section === 'leaves') { state.leaves = await api('/api/leaves'); state.employees = await api('/api/employees'); return renderLeaves(); }
+    if (section === 'payroll') { state.payroll = await api('/api/payroll'); state.employees = await api('/api/employees'); return renderPayroll(); }
+  } catch(err) {
+    content.innerHTML = `<div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-6">Error loading data: ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function renderDashboard() {
+  const content = document.getElementById('pageContent');
+  try {
+    state.dashboardStats = await api('/api/dashboard/stats');
+  } catch(e) {
+    state.dashboardStats = { counts:{employees:0,departments:0,positions:0,attendance:0,leaves:0}, hiring_trend:{labels:[],data:[]}, department_mix:{labels:[],data:[]}, employees_by_position:[], attendance_trend:{labels:[],data:[]}, status_breakdown:{labels:[],data:[]} };
+  }
+  const s = state.dashboardStats;
+  const cards = [
+    { label:'Total Employees', value:s.counts.employees, icon:'users', cls:'stat-card-1' },
+    { label:'Departments',     value:s.counts.departments, icon:'building-2', cls:'stat-card-2' },
+    { label:'Open Positions',  value:s.counts.positions, icon:'briefcase', cls:'stat-card-3' },
+    { label:'Attendance Today',value:s.counts.attendance, icon:'calendar-check', cls:'stat-card-4' },
+    { label:'Leave Requests',  value:s.counts.leaves, icon:'calendar-off', cls:'stat-card-5' },
+  ];
+
+  content.innerHTML = `
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-6">
+      ${cards.map(c => `
+        <div class="${c.cls} text-white rounded-2xl p-5 card-shadow relative overflow-hidden">
+          <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10"></div>
+          <div class="relative">
+            <div class="flex items-center justify-between mb-3">
+              <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+                <i data-lucide="${c.icon}" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <div class="font-display text-3xl font-bold">${c.value}</div>
+            <div class="text-sm text-white/80 mt-1">${c.label}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+      <div class="bg-white rounded-2xl p-6 card-shadow">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-semibold text-lg">Hiring Trend</h3>
+            <p class="text-xs text-slate-500">New hires per month</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-violet-100 flex items-center justify-center"><i data-lucide="trending-up" class="w-4 h-4 text-violet-600"></i></div>
+        </div>
+        <div class="h-64"><canvas id="chartHiring"></canvas></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 card-shadow">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-semibold text-lg">Department Mix</h3>
+            <p class="text-xs text-slate-500">Employee distribution</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-emerald-100 flex items-center justify-center"><i data-lucide="pie-chart" class="w-4 h-4 text-emerald-600"></i></div>
+        </div>
+        <div class="h-64 flex items-center justify-center"><canvas id="chartDeptMix"></canvas></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 card-shadow">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-semibold text-lg">Employees by Position</h3>
+            <p class="text-xs text-slate-500">Team breakdown</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-pink-100 flex items-center justify-center"><i data-lucide="list" class="w-4 h-4 text-pink-600"></i></div>
+        </div>
+        <div class="h-64 overflow-y-auto scroll-thin pr-2" id="empPosList"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl p-6 card-shadow lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-semibold text-lg">Attendance Trend</h3>
+            <p class="text-xs text-slate-500">Daily attendance over time</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-cyan-100 flex items-center justify-center"><i data-lucide="activity" class="w-4 h-4 text-cyan-600"></i></div>
+        </div>
+        <div class="h-64"><canvas id="chartAttTrend"></canvas></div>
+      </div>
+      <div class="bg-white rounded-2xl p-6 card-shadow">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-semibold text-lg">Status Breakdown</h3>
+            <p class="text-xs text-slate-500">Attendance statuses</p>
+          </div>
+          <div class="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600"></i></div>
+        </div>
+        <div class="h-64 flex items-center justify-center"><canvas id="chartStatus"></canvas></div>
+      </div>
+    </div>
+  `;
+
+  const list = document.getElementById('empPosList');
+  if (s.employees_by_position.length === 0) {
+    list.innerHTML = '<div class="text-center text-slate-400 text-sm py-10">No employees yet</div>';
+  } else {
+    list.innerHTML = s.employees_by_position.map(emp => `
+      <div class="flex items-center gap-3 py-2.5 border-b border-slate-100 last:border-0">
+        <img src="${avatarUrl(emp.profile_pic, emp.name)}" class="avatar" alt=""/>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold truncate">${escapeHtml(emp.name)}</div>
+        </div>
+        <span class="pill ${posPillFor(emp.position)}">${escapeHtml(emp.position)}</span>
+      </div>
+    `).join('');
+  }
+
+  destroyCharts();
+  const hiringCtx = document.getElementById('chartHiring').getContext('2d');
+  state.charts.hiring = new Chart(hiringCtx, {
+    type: 'bar',
+    data: {
+      labels: s.hiring_trend.labels.length ? s.hiring_trend.labels : ['No data'],
+      datasets: [{ label: 'Hires', data: s.hiring_trend.data.length ? s.hiring_trend.data : [0], backgroundColor: 'rgba(124,58,237,0.85)', borderRadius: 8, borderSkipped: false }]
+    },
+    options: chartOpts(false)
+  });
+
+  const deptCtx = document.getElementById('chartDeptMix').getContext('2d');
+  const deptColors = ['#7C3AED','#EC4899','#F59E0B','#10B981','#3B82F6','#06B6D4','#EF4444','#8B5CF6'];
+  state.charts.dept = new Chart(deptCtx, {
+    type: 'doughnut',
+    data: {
+      labels: s.department_mix.labels.length ? s.department_mix.labels : ['No data'],
+      datasets: [{ data: s.department_mix.data.length ? s.department_mix.data : [1], backgroundColor: s.department_mix.labels.length ? deptColors.slice(0, s.department_mix.labels.length) : ['#E5E7EB'], borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: chartOpts(true)
+  });
+
+  const attCtx = document.getElementById('chartAttTrend').getContext('2d');
+  const grad = attCtx.createLinearGradient(0,0,0,240);
+  grad.addColorStop(0,'rgba(124,58,237,0.35)');
+  grad.addColorStop(1,'rgba(124,58,237,0)');
+  state.charts.att = new Chart(attCtx, {
+    type: 'line',
+    data: {
+      labels: s.attendance_trend.labels.length ? s.attendance_trend.labels : ['No data'],
+      datasets: [{ label: 'Attendance', data: s.attendance_trend.data.length ? s.attendance_trend.data : [0], borderColor: '#7C3AED', backgroundColor: grad, tension: 0.4, fill: true, pointBackgroundColor: '#7C3AED', pointRadius: 4 }]
+    },
+    options: chartOpts(false)
+  });
+
+  const statusCtx = document.getElementById('chartStatus').getContext('2d');
+  const statusColors = ['#10B981','#EF4444','#F59E0B','#3B82F6','#EC4899','#8B5CF6'];
+  state.charts.status = new Chart(statusCtx, {
+    type: 'doughnut',
+    data: {
+      labels: s.status_breakdown.labels.length ? s.status_breakdown.labels : ['No data'],
+      datasets: [{ data: s.status_breakdown.data.length ? s.status_breakdown.data : [1], backgroundColor: s.status_breakdown.labels.length ? statusColors.slice(0, s.status_breakdown.labels.length) : ['#E5E7EB'], borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: chartOpts(true)
+  });
+
+  lucide.createIcons();
+}
+
+function chartOpts(isDoughnut) {
+  return {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: isDoughnut, position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { family: 'Inter', size: 11 } } },
+      tooltip: { backgroundColor: '#111827', padding: 10, cornerRadius: 8, titleFont:{family:'Sora'}, bodyFont:{family:'Inter'} }
+    },
+    scales: isDoughnut ? {} : {
+      x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 10 } } },
+      y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { family: 'Inter', size: 10 }, precision: 0 } }
+    }
+  };
+}
+
+function destroyCharts() {
+  Object.values(state.charts).forEach(c => { try { c.destroy(); } catch(e){} });
+  state.charts = {};
+}
+
+function renderEmployees() {
+  const content = document.getElementById('pageContent');
+  content.innerHTML = `
+    <div class="bg-white rounded-2xl card-shadow overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-[200px]">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input id="empSearch" placeholder="Search employees..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/>
+        </div>
+        <select id="empFilterDept" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <option value="">All Departments</option>
+          ${state.departments.map(d=>`<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('')}
+        </select>
+        <select id="empFilterStatus" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <option value="">All Statuses</option>
+          <option>Active</option><option>Inactive</option><option>On Leave</option>
+        </select>
+        <button id="empAddBtn" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i> Add Employee
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+            <tr>
+              <th class="text-left px-5 py-3">Employee</th>
+              <th class="text-left px-5 py-3">Email</th>
+              <th class="text-left px-5 py-3">Department</th>
+              <th class="text-left px-5 py-3">Position</th>
+              <th class="text-left px-5 py-3">Salary</th>
+              <th class="text-left px-5 py-3">Status</th>
+              <th class="text-left px-5 py-3">Hire Date</th>
+              <th class="text-right px-5 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="empTableBody"></tbody>
+        </table>
+      </div>
+      <div id="empEmpty" class="hidden text-center py-12 text-slate-400 text-sm">No employees found</div>
+    </div>
+  `;
+  document.getElementById('empAddBtn').addEventListener('click', () => openEmployeeModal());
+  document.getElementById('empSearch').addEventListener('input', refreshEmpTable);
+  document.getElementById('empFilterDept').addEventListener('change', refreshEmpTable);
+  document.getElementById('empFilterStatus').addEventListener('change', refreshEmpTable);
+  refreshEmpTable();
+  lucide.createIcons();
+}
+
+function refreshEmpTable() {
+  const q = (document.getElementById('empSearch')?.value || '').toLowerCase();
+  const fd = document.getElementById('empFilterDept')?.value || '';
+  const fs = document.getElementById('empFilterStatus')?.value || '';
+  const filtered = state.employees.filter(e => {
+    const name = `${e.first_name} ${e.last_name}`.toLowerCase();
+    const email = (e.email||'').toLowerCase();
+    return (!q || name.includes(q) || email.includes(q)) && (!fd || String(e.department_id) === fd) && (!fs || e.status === fs);
+  });
+  const tbody = document.getElementById('empTableBody');
+  const empty = document.getElementById('empEmpty');
+  if (filtered.length === 0) { tbody.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  tbody.innerHTML = filtered.map(e => `
+    <tr class="border-t border-slate-100 hover:bg-slate-50">
+      <td class="px-5 py-3"><div class="flex items-center gap-3"><img src="${avatarUrl(e.profile_pic, e.first_name+' '+e.last_name)}" class="avatar" alt=""/><div class="font-semibold">${escapeHtml(e.first_name)} ${escapeHtml(e.last_name)}</div></div></td>
+      <td class="px-5 py-3 text-slate-600">${escapeHtml(e.email)}</td>
+      <td class="px-5 py-3 text-slate-600">${escapeHtml((e.departments||{}).name||'-')}</td>
+      <td class="px-5 py-3"><span class="pill ${posPillFor((e.positions||{}).title)}">${escapeHtml((e.positions||{}).title||'Unassigned')}</span></td>
+      <td class="px-5 py-3 font-mono text-xs">${fmtMoney(e.salary)}</td>
+      <td class="px-5 py-3"><span class="pill ${statusPill(e.status)}">${escapeHtml(e.status||'Active')}</span></td>
+      <td class="px-5 py-3 text-slate-600">${fmtDate(e.hire_date)}</td>
+      <td class="px-5 py-3 text-right">
+        <button class="emp-edit-btn w-8 h-8 rounded-lg hover:bg-violet-100 text-violet-600 inline-flex items-center justify-center" data-id="${e.id}"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+        <button class="emp-del-btn w-8 h-8 rounded-lg hover:bg-red-100 text-red-600 inline-flex items-center justify-center" data-id="${e.id}"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+      </td>
+    </tr>
+  `).join('');
+  tbody.querySelectorAll('.emp-edit-btn').forEach(b => b.addEventListener('click', () => openEmployeeModal(state.employees.find(x=>x.id==b.dataset.id))));
+  tbody.querySelectorAll('.emp-del-btn').forEach(b => b.addEventListener('click', () => deleteEmployee(b.dataset.id)));
+  lucide.createIcons();
+}
+
+function statusPill(s) {
+  if (s === 'Active') return 'bg-emerald-100 text-emerald-700';
+  if (s === 'Inactive') return 'bg-slate-200 text-slate-700';
+  if (s === 'On Leave') return 'bg-amber-100 text-amber-700';
+  return 'bg-slate-100 text-slate-600';
+}
+
+async function openEmployeeModal(emp = null) {
+  const isEdit = !!emp;
+  openModal({
+    title: isEdit ? 'Edit Employee' : 'Add Employee',
+    size: 'lg',
+    body: `
+      <form id="empForm" class="grid grid-cols-2 gap-4">
+        <div class="col-span-2 flex items-center gap-4">
+          <img id="empPicPreview" src="${avatarUrl(emp?.profile_pic, (emp?.first_name||'U')+' '+(emp?.last_name||''))}" class="avatar-lg"/>
+          <div class="flex-1">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Profile Picture</label>
+            <input type="file" id="empPicInput" accept="image/*" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100"/>
+          </div>
+        </div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">First Name *</label><input name="first_name" value="${escapeHtml(emp?.first_name||'')}" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Last Name *</label><input name="last_name" value="${escapeHtml(emp?.last_name||'')}" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Email *</label><input type="email" name="email" value="${escapeHtml(emp?.email||'')}" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Phone</label><input name="phone" value="${escapeHtml(emp?.phone||'')}" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Department</label><select name="department_id" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"><option value="">-- None --</option>${state.departments.map(d=>`<option value="${d.id}" ${emp?.department_id==d.id?'selected':''}>${escapeHtml(d.name)}</option>`).join('')}</select></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Position</label><select name="position_id" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"><option value="">-- None --</option>${state.positions.map(p=>`<option value="${p.id}" ${emp?.position_id==p.id?'selected':''}>${escapeHtml(p.title)}</option>`).join('')}</select></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Salary</label><input type="number" step="0.01" name="salary" value="${emp?.salary||0}" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Status</label><select name="status" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"><option ${emp?.status==='Active'?'selected':''}>Active</option><option ${emp?.status==='Inactive'?'selected':''}>Inactive</option><option ${emp?.status==='On Leave'?'selected':''}>On Leave</option></select></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Hire Date</label><input type="date" name="hire_date" value="${emp?.hire_date||new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <input type="hidden" name="profile_pic" id="empPicData" value="${emp?.profile_pic?.startsWith('data:')?emp.profile_pic:''}"/>
+      </form>
+    `,
+    confirmText: isEdit ? 'Save Changes' : 'Create Employee',
+    onConfirm: async () => {
+      const form = document.getElementById('empForm');
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+      ['department_id','position_id','salary'].forEach(k => {
+        if (payload[k] === '' || payload[k] === null) delete payload[k];
+        else if (k !== 'salary') payload[k] = Number(payload[k]);
+        else payload[k] = parseFloat(payload[k]);
+      });
+      if (!payload.profile_pic) delete payload.profile_pic;
+      try {
+        if (isEdit) await api('/api/employees/'+emp.id, { method:'PUT', body: JSON.stringify(payload) });
+        else await api('/api/employees', { method:'POST', body: JSON.stringify(payload) });
+        closeModal();
+        await renderSection('employees');
+      } catch(err) { alert('Error: '+err.message); }
+    }
+  });
+  document.getElementById('empPicInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        const max = 200;
+        if (w > h) { if (w > max) { h = h * max / w; w = max; } }
+        else { if (h > max) { w = w * max / h; h = max; } }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        document.getElementById('empPicPreview').src = dataUrl;
+        document.getElementById('empPicData').value = dataUrl;
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function deleteEmployee(id) {
+  if (!confirm('Delete this employee?')) return;
+  try { await api('/api/employees/'+id, { method:'DELETE' }); await renderSection('employees'); }
+  catch(err) { alert('Error: '+err.message); }
+}
+
+function renderDepartments() {
+  const content = document.getElementById('pageContent');
+  content.innerHTML = `
+    <div class="bg-white rounded-2xl card-shadow overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-[200px]">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input id="deptSearch" placeholder="Search departments..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/>
+        </div>
+        <button id="deptAddBtn" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i> Add Department
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+            <tr>
+              <th class="text-left px-5 py-3">ID</th>
+              <th class="text-left px-5 py-3">Name</th>
+              <th class="text-left px-5 py-3">Description</th>
+              <th class="text-left px-5 py-3">Created</th>
+              <th class="text-right px-5 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="deptTableBody"></tbody>
+        </table>
+      </div>
+      <div id="deptEmpty" class="hidden text-center py-12 text-slate-400 text-sm">No departments found</div>
+    </div>
+  `;
+  document.getElementById('deptAddBtn').addEventListener('click', () => openDeptModal());
+  document.getElementById('deptSearch').addEventListener('input', refreshDeptTable);
+  refreshDeptTable();
+  lucide.createIcons();
+}
+
+function refreshDeptTable() {
+  const q = (document.getElementById('deptSearch')?.value || '').toLowerCase();
+  const filtered = state.departments.filter(d => !q || d.name.toLowerCase().includes(q) || (d.description||'').toLowerCase().includes(q));
+  const tbody = document.getElementById('deptTableBody');
+  const empty = document.getElementById('deptEmpty');
+  if (filtered.length === 0) { tbody.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  tbody.innerHTML = filtered.map(d => `
+    <tr class="border-t border-slate-100 hover:bg-slate-50">
+      <td class="px-5 py-3 font-mono text-xs text-slate-500">#${d.id}</td>
+      <td class="px-5 py-3 font-semibold">${escapeHtml(d.name)}</td>
+      <td class="px-5 py-3 text-slate-600">${escapeHtml(d.description||'-')}</td>
+      <td class="px-5 py-3 text-slate-600">${fmtDate(d.created_at)}</td>
+      <td class="px-5 py-3 text-right">
+        <button class="dept-edit-btn w-8 h-8 rounded-lg hover:bg-violet-100 text-violet-600 inline-flex items-center justify-center" data-id="${d.id}"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+        <button class="dept-del-btn w-8 h-8 rounded-lg hover:bg-red-100 text-red-600 inline-flex items-center justify-center" data-id="${d.id}"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+      </td>
+    </tr>
+  `).join('');
+  tbody.querySelectorAll('.dept-edit-btn').forEach(b => b.addEventListener('click', () => openDeptModal(state.departments.find(x=>x.id==b.dataset.id))));
+  tbody.querySelectorAll('.dept-del-btn').forEach(b => b.addEventListener('click', () => deleteDept(b.dataset.id)));
+  lucide.createIcons();
+}
+
+function openDeptModal(dept = null) {
+  const isEdit = !!dept;
+  openModal({
+    title: isEdit ? 'Edit Department' : 'Add Department',
+    body: `
+      <form id="deptForm" class="space-y-4">
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Name *</label><input name="name" value="${escapeHtml(dept?.name||'')}" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Description</label><textarea name="description" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">${escapeHtml(dept?.description||'')}</textarea></div>
+      </form>
+    `,
+    confirmText: isEdit ? 'Save Changes' : 'Create Department',
+    onConfirm: async () => {
+      const fd = new FormData(document.getElementById('deptForm'));
+      const payload = Object.fromEntries(fd.entries());
+      try {
+        if (isEdit) await api('/api/departments/'+dept.id, { method:'PUT', body: JSON.stringify(payload) });
+        else await api('/api/departments', { method:'POST', body: JSON.stringify(payload) });
+        closeModal();
+        await renderSection('departments');
+      } catch(err) { alert('Error: '+err.message); }
+    }
+  });
+}
+
+async function deleteDept(id) {
+  if (!confirm('Delete this department?')) return;
+  try { await api('/api/departments/'+id, { method:'DELETE' }); await renderSection('departments'); }
+  catch(err) { alert('Error: '+err.message); }
+}
+
+function renderPositions() {
+  const content = document.getElementById('pageContent');
+  content.innerHTML = `
+    <div class="bg-white rounded-2xl card-shadow overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-[200px]">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input id="posSearch" placeholder="Search positions..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/>
+        </div>
+        <select id="posFilterDept" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <option value="">All Departments</option>
+          ${state.departments.map(d=>`<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('')}
+        </select>
+        <button id="posAddBtn" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i> Add Position
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+            <tr>
+              <th class="text-left px-5 py-3">Title</th>
+              <th class="text-left px-5 py-3">Department</th>
+              <th class="text-left px-5 py-3">Description</th>
+              <th class="text-left px-5 py-3">Assigned Employees</th>
+              <th class="text-right px-5 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="posTableBody"></tbody>
+        </table>
+      </div>
+      <div id="posEmpty" class="hidden text-center py-12 text-slate-400 text-sm">No positions found</div>
+    </div>
+  `;
+  document.getElementById('posAddBtn').addEventListener('click', () => openPosModal());
+  document.getElementById('posSearch').addEventListener('input', refreshPosTable);
+  document.getElementById('posFilterDept').addEventListener('change', refreshPosTable);
+  refreshPosTable();
+  lucide.createIcons();
+}
+
+function refreshPosTable() {
+  const q = (document.getElementById('posSearch')?.value || '').toLowerCase();
+  const fd = document.getElementById('posFilterDept')?.value || '';
+  const filtered = state.positions.filter(p => {
+    const matchQ = !q || p.title.toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q);
+    const matchD = !fd || String(p.department_id) === fd;
+    return matchQ && matchD;
+  });
+  const tbody = document.getElementById('posTableBody');
+  const empty = document.getElementById('posEmpty');
+  if (filtered.length === 0) { tbody.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  tbody.innerHTML = filtered.map(p => {
+    const assigned = state.employees.filter(e => e.position_id === p.id);
+    return `
+    <tr class="border-t border-slate-100 hover:bg-slate-50">
+      <td class="px-5 py-3 font-semibold">${escapeHtml(p.title)}</td>
+      <td class="px-5 py-3 text-slate-600">${escapeHtml((p.departments||{}).name||'-')}</td>
+      <td class="px-5 py-3 text-slate-600 max-w-xs truncate">${escapeHtml(p.description||'-')}</td>
+      <td class="px-5 py-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          ${assigned.length === 0 ? '<span class="text-xs text-slate-400">No one assigned</span>' :
+            assigned.slice(0,3).map(e => `<img src="${avatarUrl(e.profile_pic, e.first_name+' '+e.last_name)}" class="avatar avatar-sm" title="${escapeHtml(e.first_name+' '+e.last_name)}"/>`).join('') +
+            (assigned.length > 3 ? `<span class="text-xs text-slate-500">+${assigned.length-3}</span>` : '')
+          }
+          <button class="pos-assign-btn ml-1 text-xs text-violet-600 font-semibold hover:underline" data-id="${p.id}">+ Assign</button>
+        </div>
+      </td>
+      <td class="px-5 py-3 text-right">
+        <button class="pos-edit-btn w-8 h-8 rounded-lg hover:bg-violet-100 text-violet-600 inline-flex items-center justify-center" data-id="${p.id}"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+        <button class="pos-del-btn w-8 h-8 rounded-lg hover:bg-red-100 text-red-600 inline-flex items-center justify-center" data-id="${p.id}"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+      </td>
+    </tr>
+  `}).join('');
+  tbody.querySelectorAll('.pos-edit-btn').forEach(b => b.addEventListener('click', () => openPosModal(state.positions.find(x=>x.id==b.dataset.id))));
+  tbody.querySelectorAll('.pos-del-btn').forEach(b => b.addEventListener('click', () => deletePos(b.dataset.id)));
+  tbody.querySelectorAll('.pos-assign-btn').forEach(b => b.addEventListener('click', () => openAssignModal(b.dataset.id)));
+  lucide.createIcons();
+}
+
+function openPosModal(pos = null) {
+  const isEdit = !!pos;
+  openModal({
+    title: isEdit ? 'Edit Position' : 'Add Position',
+    body: `
+      <form id="posForm" class="space-y-4">
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Title *</label><input name="title" value="${escapeHtml(pos?.title||'')}" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Department</label><select name="department_id" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"><option value="">-- None --</option>${state.departments.map(d=>`<option value="${d.id}" ${pos?.department_id==d.id?'selected':''}>${escapeHtml(d.name)}</option>`).join('')}</select></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Description</label><textarea name="description" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">${escapeHtml(pos?.description||'')}</textarea></div>
+      </form>
+    `,
+    confirmText: isEdit ? 'Save Changes' : 'Create Position',
+    onConfirm: async () => {
+      const fd = new FormData(document.getElementById('posForm'));
+      const payload = Object.fromEntries(fd.entries());
+      if (payload.department_id === '') delete payload.department_id;
+      else payload.department_id = Number(payload.department_id);
+      try {
+        if (isEdit) await api('/api/positions/'+pos.id, { method:'PUT', body: JSON.stringify(payload) });
+        else await api('/api/positions', { method:'POST', body: JSON.stringify(payload) });
+        closeModal();
+        await renderSection('positions');
+      } catch(err) { alert('Error: '+err.message); }
+    }
+  });
+}
+
+async function deletePos(id) {
+  if (!confirm('Delete this position?')) return;
+  try { await api('/api/positions/'+id, { method:'DELETE' }); await renderSection('positions'); }
+  catch(err) { alert('Error: '+err.message); }
+}
+
+function openAssignModal(positionId) {
+  const pos = state.positions.find(p => p.id == positionId);
+  const available = state.employees.filter(e => e.position_id != positionId);
+  openModal({
+    title: `Assign Employee to "${pos.title}"`,
+    body: `
+      <div class="space-y-3">
+        <p class="text-sm text-slate-600">Select an employee to assign to this position:</p>
+        <select id="assignEmpSelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <option value="">-- Select Employee --</option>
+          ${available.map(e => `<option value="${e.id}">${escapeHtml(e.first_name+' '+e.last_name)} — ${escapeHtml((e.positions||{}).title||'Unassigned')}</option>`).join('')}
+        </select>
+      </div>
+    `,
+    confirmText: 'Assign',
+    onConfirm: async () => {
+      const empId = document.getElementById('assignEmpSelect').value;
+      if (!empId) { alert('Please select an employee'); return; }
+      try {
+        await api(`/api/positions/${positionId}/assign`, { method:'POST', body: JSON.stringify({ employee_id: Number(empId) }) });
+        closeModal();
+        await renderSection('positions');
+      } catch(err) { alert('Error: '+err.message); }
+    }
+  });
+}
+
+function renderAttendance() {
+  const content = document.getElementById('pageContent');
+  content.innerHTML = `
+    <div class="bg-white rounded-2xl card-shadow overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-[200px]">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input id="attSearch" placeholder="Search by employee..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/>
+        </div>
+        <input type="date" id="attFilterDate" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/>
+        <select id="attFilterStatus" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <option value="">All Statuses</option>
+          <option>Present</option><option>Absent</option><option>Late</option><option>Half Day</option>
+        </select>
+        <button id="attAddBtn" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i> Add Record
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+            <tr>
+              <th class="text-left px-5 py-3">Employee</th>
+              <th class="text-left px-5 py-3">Date</th>
+              <th class="text-left px-5 py-3">Check In</th>
+              <th class="text-left px-5 py-3">Check Out</th>
+              <th class="text-left px-5 py-3">Status</th>
+              <th class="text-left px-5 py-3">Notes</th>
+              <th class="text-right px-5 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="attTableBody"></tbody>
+        </table>
+      </div>
+      <div id="attEmpty" class="hidden text-center py-12 text-slate-400 text-sm">No attendance records found</div>
+    </div>
+  `;
+  document.getElementById('attAddBtn').addEventListener('click', () => openAttModal());
+  document.getElementById('attSearch').addEventListener('input', refreshAttTable);
+  document.getElementById('attFilterDate').addEventListener('change', refreshAttTable);
+  document.getElementById('attFilterStatus').addEventListener('change', refreshAttTable);
+  refreshAttTable();
+  lucide.createIcons();
+}
+
+function refreshAttTable() {
+  const q = (document.getElementById('attSearch')?.value || '').toLowerCase();
+  const fd = document.getElementById('attFilterDate')?.value || '';
+  const fs = document.getElementById('attFilterStatus')?.value || '';
+  const filtered = state.attendance.filter(a => {
+    const empName = ((a.employees?.first_name||'')+' '+(a.employees?.last_name||'')).toLowerCase();
+    return (!q || empName.includes(q)) && (!fd || a.date === fd) && (!fs || a.status === fs);
+  });
+  const tbody = document.getElementById('attTableBody');
+  const empty = document.getElementById('attEmpty');
+  if (filtered.length === 0) { tbody.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  tbody.innerHTML = filtered.map(a => `
+    <tr class="border-t border-slate-100 hover:bg-slate-50">
+      <td class="px-5 py-3"><div class="flex items-center gap-3"><img src="${avatarUrl(a.employees?.profile_pic, (a.employees?.first_name||'U'))}" class="avatar avatar-sm"/><div class="font-semibold">${escapeHtml((a.employees?.first_name||'?')+' '+(a.employees?.last_name||''))}</div></div></td>
+      <td class="px-5 py-3 text-slate-600">${fmtDate(a.date)}</td>
+      <td class="px-5 py-3 font-mono text-xs">${a.check_in||'-'}</td>
+      <td class="px-5 py-3 font-mono text-xs">${a.check_out||'-'}</td>
+      <td class="px-5 py-3"><span class="pill ${attStatusPill(a.status)}">${escapeHtml(a.status||'Present')}</span></td>
+      <td class="px-5 py-3 text-slate-600 max-w-xs truncate">${escapeHtml(a.notes||'-')}</td>
+      <td class="px-5 py-3 text-right">
+        <button class="att-edit-btn w-8 h-8 rounded-lg hover:bg-violet-100 text-violet-600 inline-flex items-center justify-center" data-id="${a.id}"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+        <button class="att-del-btn w-8 h-8 rounded-lg hover:bg-red-100 text-red-600 inline-flex items-center justify-center" data-id="${a.id}"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+      </td>
+    </tr>
+  `).join('');
+  tbody.querySelectorAll('.att-edit-btn').forEach(b => b.addEventListener('click', () => openAttModal(state.attendance.find(x=>x.id==b.dataset.id))));
+  tbody.querySelectorAll('.att-del-btn').forEach(b => b.addEventListener('click', () => deleteAtt(b.dataset.id)));
+  lucide.createIcons();
+}
+
+function attStatusPill(s) {
+  if (s === 'Present') return 'bg-emerald-100 text-emerald-700';
+  if (s === 'Absent') return 'bg-red-100 text-red-700';
+  if (s === 'Late') return 'bg-amber-100 text-amber-700';
+  if (s === 'Half Day') return 'bg-blue-100 text-blue-700';
+  return 'bg-slate-100 text-slate-600';
+}
+
+function openAttModal(rec = null) {
+  const isEdit = !!rec;
+  openModal({
+    title: isEdit ? 'Edit Attendance' : 'Add Attendance Record',
+    body: `
+      <form id="attForm" class="grid grid-cols-2 gap-4">
+        <div class="col-span-2"><label class="block text-xs font-medium text-slate-600 mb-1">Employee *</label><select name="employee_id" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"><option value="">-- Select --</option>${state.employees.map(e=>`<option value="${e.id}" ${rec?.employee_id==e.id?'selected':''}>${escapeHtml(e.first_name+' '+e.last_name)}</option>`).join('')}</select></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Date *</label><input type="date" name="date" value="${rec?.date||new Date().toISOString().slice(0,10)}" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Status</label><select name="status" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"><option ${rec?.status==='Present'?'selected':''}>Present</option><option ${rec?.status==='Absent'?'selected':''}>Absent</option><option ${rec?.status==='Late'?'selected':''}>Late</option><option ${rec?.status==='Half Day'?'selected':''}>Half Day</option></select></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Check In</label><input type="time" name="check_in" value="${rec?.check_in||''}" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Check Out</label><input type="time" name="check_out" value="${rec?.check_out||''}" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div class="col-span-2"><label class="block text-xs font-medium text-slate-600 mb-1">Notes</label><textarea name="notes" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">${escapeHtml(rec?.notes||'')}</textarea></div>
+      </form>
+    `,
+    confirmText: isEdit ? 'Save Changes' : 'Create Record',
+    onConfirm: async () => {
+      const fd = new FormData(document.getElementById('attForm'));
+      const payload = Object.fromEntries(fd.entries());
+      payload.employee_id = Number(payload.employee_id);
+      ['check_in','check_out','notes'].forEach(k => { if (!payload[k]) delete payload[k]; });
+      try {
+        if (isEdit) await api('/api/attendance/'+rec.id, { method:'PUT', body: JSON.stringify(payload) });
+        else await api('/api/attendance', { method:'POST', body: JSON.stringify(payload) });
+        closeModal();
+        await renderSection('attendance');
+      } catch(err) { alert('Error: '+err.message); }
+    }
+  });
+}
+
+async function deleteAtt(id) {
+  if (!confirm('Delete this record?')) return;
+  try { await api('/api/attendance/'+id, { method:'DELETE' }); await renderSection('attendance'); }
+  catch(err) { alert('Error: '+err.message); }
+}
+
+function renderLeaves() {
+  const content = document.getElementById('pageContent');
+  content.innerHTML = `
+    <div class="bg-white rounded-2xl card-shadow overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-[200px]">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input id="leaveSearch" placeholder="Search by employee..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/>
+        </div>
+        <select id="leaveFilterStatus" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <option value="">All Statuses</option>
+          <option>Pending</option><option>Approved</option><option>Rejected</option>
+        </select>
+        <select id="leaveFilterType" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <option value="">All Types</option>
+          <option>Annual</option><option>Sick</option><option>Personal</option><option>Maternity</option><option>Paternity</option>
+        </select>
+        <button id="leaveAddBtn" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i> Add Leave
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+            <tr>
+              <th class="text-left px-5 py-3">Employee</th>
+              <th class="text-left px-5 py-3">Type</th>
+              <th class="text-left px-5 py-3">Start</th>
+              <th class="text-left px-5 py-3">End</th>
+              <th class="text-left px-5 py-3">Days</th>
+              <th class="text-left px-5 py-3">Status</th>
+              <th class="text-left px-5 py-3">Reason</th>
+              <th class="text-right px-5 py-3">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leaveTableBody"></tbody>
+        </table>
+      </div>
+      <div id="leaveEmpty" class="hidden text-center py-12 text-slate-400 text-sm">No leave requests found</div>
+    </div>
+  `;
+  document.getElementById('leaveAddBtn').addEventListener('click', () => openLeaveModal());
+  document.getElementById('leaveSearch').addEventListener('input', refreshLeaveTable);
+  document.getElementById('leaveFilterStatus').addEventListener('change', refreshLeaveTable);
+  document.getElementById('leaveFilterType').addEventListener('change', refreshLeaveTable);
+  refreshLeaveTable();
+  lucide.createIcons();
+}
+
+function refreshLeaveTable() {
+  const q = (document.getElementById('leaveSearch')?.value || '').toLowerCase();
+  const fs = document.getElementById('leaveFilterStatus')?.value || '';
+  const ft = document.getElementById('leaveFilterType')?.value || '';
+  const filtered = state.leaves.filter(l => {
+    const empName = ((l.employees?.first_name||'')+' '+(l.employees?.last_name||'')).toLowerCase();
+    return (!q || empName.includes(q)) && (!fs || l.status === fs) && (!ft || l.type === ft);
+  });
+  const tbody = document.getElementById('leaveTableBody');
+  const empty = document.getElementById('leaveEmpty');
+  if (filtered.length === 0) { tbody.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  tbody.innerHTML = filtered.map(l => {
+    const days = Math.max(1, Math.round((new Date(l.end_date) - new Date(l.start_date))/(1000*60*60*24)) + 1);
+    return `
+    <tr class="border-t border-slate-100 hover:bg-slate-50">
+      <td class="px-5 py-3"><div class="flex items-center gap-3"><img src="${avatarUrl(l.employees?.profile_pic, (l.employees?.first_name||'U'))}" class="avatar avatar-sm"/><div class="font-semibold">${escapeHtml((l.employees?.first_name||'?')+' '+(l.employees?.last_name||''))}</div></div></td>
+      <td class="px-5 py-3"><span class="pill ${leaveTypePill(l.type)}">${escapeHtml(l.type||'Annual')}</span></td>
+      <td class="px-5 py-3 text-slate-600">${fmtDate(l.start_date)}</td>
+      <td class="px-5 py-3 text-slate-600">${fmtDate(l.end_date)}</td>
+      <td class="px-5 py-3 font-semibold">${days}</td>
+      <td class="px-5 py-3"><span class="pill ${leaveStatusPill(l.status)}">${escapeHtml(l.status||'Pending')}</span></td>
+      <td class="px-5 py-3 text-slate-600 max-w-xs truncate">${escapeHtml(l.reason||'-')}</td>
+      <td class="px-5 py-3 text-right">
+        <button class="leave-edit-btn w-8 h-8 rounded-lg hover:bg-violet-100 text-violet-600 inline-flex items-center justify-center" data-id="${l.id}"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+        <button class="leave-del-btn w-8 h-8 rounded-lg hover:bg-red-100 text-red-600 inline-flex items-center justify-center" data-id="${l.id}"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+      </td>
+    </tr>
+  `}).join('');
+  tbody.querySelectorAll('.leave-edit-btn').forEach(b => b.addEventListener('click', () => openLeaveModal(state.leaves.find(x=>x.id==b.dataset.id))));
+  tbody.querySelectorAll('.leave-del-btn').forEach(b => b.addEventListener('click', () => deleteLeave(b.dataset.id)));
+  lucide.createIcons();
+}
+
+function leaveStatusPill(s) {
+  if (s === 'Approved') return 'bg-emerald-100 text-emerald-700';
+  if (s === 'Rejected') return 'bg-red-100 text-red-700';
+  return 'bg-amber-100 text-amber-700';
+}
+function leaveTypePill(t) {
+  if (t === 'Sick') return 'bg-rose-100 text-rose-700';
+  if (t === 'Personal') return 'bg-blue-100 text-blue-700';
+  if (t === 'Maternity') return 'bg-pink-100 text-pink-700';
+  if (t === 'Paternity') return 'bg-cyan-100 text-cyan-700';
+  return 'bg-violet-100 text-violet-700';
+}
+
+function openLeaveModal(rec = null) {
+  const isEdit = !!rec;
+  openModal({
+    title: isEdit ? 'Edit Leave Request' : 'Add Leave Request',
+    body: `
+      <form id="leaveForm" class="grid grid-cols-2 gap-4">
+        <div class="col-span-2"><label class="block text-xs font-medium text-slate-600 mb-1">Employee *</label><select name="employee_id" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"><option value="">-- Select --</option>${state.employees.map(e=>`<option value="${e.id}" ${rec?.employee_id==e.id?'selected':''}>${escapeHtml(e.first_name+' '+e.last_name)}</option>`).join('')}</select></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">Start Date *</label><input type="date" name="start_date" value="${rec?.start_date||''}" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate-600 mb-1">End Date *</label><input type="date" name="end_date" value="${rec?.end_date||''}" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"/></div>
+        <div><label class="block text-xs font-medium text-slate
